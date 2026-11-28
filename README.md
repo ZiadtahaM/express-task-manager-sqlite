@@ -1,6 +1,6 @@
 # Express Task Manager: RESTful Task Management with SQLite
 
-Lightweight, production-ready task management REST API and web application built with Express.js, SQLite3, and CORS middleware.
+Lightweight task management REST API and web application built with Express.js, SQLite3, and CORS middleware.
 
 ```mermaid
 graph TD
