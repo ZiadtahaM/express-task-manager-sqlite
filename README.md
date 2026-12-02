@@ -1,5 +1,9 @@
 # Express Task Manager: RESTful Task Management with SQLite
 
+## Live Demo
+
+https://express-task-manager-sqlite.vercel.app
+
 Lightweight task management REST API and web application built with Express.js, SQLite3, and CORS middleware.
 
 ```mermaid
