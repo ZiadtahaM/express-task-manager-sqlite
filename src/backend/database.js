@@ -1,7 +1,14 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const fs = require('fs');
 
-const dbPath = path.resolve(__dirname, 'tasks.db');
+// On Vercel the project filesystem is read-only, so the database lives in /tmp.
+// Data there is ephemeral: it resets when the serverless instance recycles.
+const dbPath = process.env.VERCEL
+  ? path.join('/tmp', 'tasks.db')
+  : path.resolve(__dirname, 'tasks.db');
+
+const isNew = !fs.existsSync(dbPath);
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
@@ -11,6 +18,12 @@ db.serialize(() => {
     description TEXT,
     completed BOOLEAN DEFAULT 0
   )`);
+  if (isNew && process.env.VERCEL) {
+    const seed = db.prepare('INSERT INTO tasks (title, description, completed) VALUES (?, ?, ?)');
+    seed.run('Welcome to the live demo', 'This task was seeded on first run. Data resets when the demo instance recycles.', 0);
+    seed.run('Try it out', 'Add, complete and delete tasks with the API or the UI.', 0);
+    seed.finalize();
+  }
 });
 
 const getTasks = () => {

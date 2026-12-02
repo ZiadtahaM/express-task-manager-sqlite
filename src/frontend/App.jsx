@@ -11,7 +11,7 @@ function App() {
   }, []);
 
   const fetchTasks = async () => {
-    const res = await fetch('http://localhost:3001/api/tasks');
+    const res = await fetch('/api/tasks');
     const data = await res.json();
     setTasks(data);
   };
@@ -19,7 +19,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title) return;
-    const res = await fetch('http://localhost:3001/api/tasks', {
+    const res = await fetch('/api/tasks', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title, description })
@@ -31,7 +31,7 @@ function App() {
   };
 
   const toggleTask = async (id, completed) => {
-    await fetch(`http://localhost:3001/api/tasks/${id}`, {
+    await fetch(`/api/tasks/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ completed: !completed })
@@ -40,7 +40,7 @@ function App() {
   };
 
   const deleteTask = async (id) => {
-    await fetch(`http://localhost:3001/api/tasks/${id}`, {
+    await fetch(`/api/tasks/${id}`, {
       method: 'DELETE'
     });
     setTasks(tasks.filter(t => t.id !== id));
